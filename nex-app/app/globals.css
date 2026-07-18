@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* ─── Dark mode: class-based (toggled via JS on <html>) ──────────────────── */
+@variant dark (&:where(.dark, .dark *));
+
+/* ─── Theme tokens ──────────────────────────────────────────────────────────  */
+@theme inline {
+  /* Font */
+  --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", Consolas, monospace;
+
+  /* Border radius — Swiss: 0 everywhere */
+  --radius: 0px;
+  --radius-sm: 2px;
+}
+
+/* ─── Base styles ────────────────────────────────────────────────────────── */
+/* NOTE: box-sizing is already handled by Tailwind's preflight inside @layer.
+   Do NOT add unlayered margin/padding resets here — they override Tailwind utilities. */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.6;
+}
+
+/* Dark mode body */
+.dark body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* ─── Scrollbar styling ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #333333;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+::selection {
+  background: #000000;
+  color: #ffffff;
+}
+.dark ::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 1.5px solid #000000;
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ─── Theme transition ───────────────────────────────────────────────────── */
+html {
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
